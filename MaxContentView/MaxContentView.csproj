@@ -4,6 +4,7 @@
   <PropertyGroup>
     <MinimumVisualStudioVersion>17.0</MinimumVisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+    <VSToolsPath Condition="!Exists('$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets') And Exists('..\packages\Microsoft.VSSDK.BuildTools.17.14.2120\tools\vssdk\Microsoft.VsSDK.targets')">$(MSBuildProjectDirectory)\..\packages\Microsoft.VSSDK.BuildTools.17.14.2120\tools</VSToolsPath>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
     <UseCodebase>true</UseCodebase>
@@ -73,6 +74,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Extensions.cs" />
+    <Compile Include="DocumentTabsAutoHide.cs" />
     <Compile Include="MaxContentView.cs" />
     <Compile Include="NonClientMouseTracker.cs" />
     <Compile Include="OptionPage.cs">
@@ -129,7 +131,9 @@
       <Private>False</Private>
     </Reference>
     <Reference Include="Microsoft.VisualStudio.Threading">
-      <HintPath>$(DevEnvDir)PublicAssemblies\Microsoft.VisualStudio.Threading.17.x\Microsoft.VisualStudio.Threading.dll</HintPath>
+      <HintPath Condition="Exists('$(DevEnvDir)PublicAssemblies\Microsoft.VisualStudio.Threading.dll')">$(DevEnvDir)PublicAssemblies\Microsoft.VisualStudio.Threading.dll</HintPath>
+      <HintPath Condition="!Exists('$(DevEnvDir)PublicAssemblies\Microsoft.VisualStudio.Threading.dll')">$(DevEnvDir)PublicAssemblies\Microsoft.VisualStudio.Threading.17.x\Microsoft.VisualStudio.Threading.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="Microsoft.VisualStudio.Utilities">
       <SpecificVersion>False</SpecificVersion>

@@ -106,7 +106,19 @@ namespace MaxContentView
 		private Window _mainWindow;
 		private DispatcherTimer _mouseEnterTimer;
 		private DispatcherTimer _mouseLeaveTimer;
+		private DocumentTabsAutoHide _documentTabsAutoHide;
 
+		private void UpdateTabsVisibility()
+		{
+			bool hideTabs = Options.HideTabs && !Options.VerticalTabsAutoHide;
+			var dictionaries = Application.Current.Resources.MergedDictionaries;
+			if (hideTabs && !dictionaries.Contains(ResourceOverrides)) {
+				dictionaries.Add(ResourceOverrides);
+			} else if (!hideTabs && _resourceOverrides != null && dictionaries.Contains(_resourceOverrides)) {
+				dictionaries.Remove(_resourceOverrides);
+			}
+			_documentTabsAutoHide?.UpdateOptions();
+		}
 
 		void UpdateMenuHeight()
 		{
@@ -233,9 +245,9 @@ namespace MaxContentView
 				Trace.TraceError("mainWindow is null");
 				return;
 			}
-			if (Options.HideTabs) {
-				Application.Current.Resources.MergedDictionaries.Add(ResourceOverrides);
-			}
+			_documentTabsAutoHide = new DocumentTabsAutoHide(_mainWindow, Options);
+			UpdateTabsVisibility();
+			_mainWindow.Closed += MainWindowClosed;
 			_mainWindow.LayoutUpdated += DetectLayoutElements;
 			_nonClientTracker = new NonClientMouseTracker(_mainWindow);
 			_nonClientTracker.MouseEnter += () => OnIsMouseOverChanged(null, null);
@@ -246,6 +258,15 @@ namespace MaxContentView
 			_mouseEnterTimer.Tick += _mouseEnterTimer_Tick;
 			_mouseLeaveTimer.Tick += _mouseLeaveTimer_Tick;
 			Options.PropertyChanged += OptionsChanged;
+		}
+
+		private void MainWindowClosed(object sender, EventArgs e)
+		{
+			Options.PropertyChanged -= OptionsChanged;
+			_mainWindow.Closed -= MainWindowClosed;
+			_documentTabsAutoHide.Dispose();
+			_mouseEnterTimer.Stop();
+			_mouseLeaveTimer.Stop();
 		}
 
 		private void OptionsChanged(object sender, PropertyChangedEventArgs e)
@@ -263,13 +284,8 @@ namespace MaxContentView
 					UpdateFeedbackVisibility();
 					break;
 				case nameof(Options.HideTabs):
-					var dics = Application.Current.Resources.MergedDictionaries;
-					if (Options.HideTabs && !dics.Contains(ResourceOverrides)) {
-						dics.Add(ResourceOverrides);
-					}
-					if (!Options.HideTabs && dics.Contains(ResourceOverrides)) {
-						dics.Remove(ResourceOverrides);
-					}
+				case nameof(Options.VerticalTabsAutoHide):
+					UpdateTabsVisibility();
 					break;
 				case nameof(Options.MouseEnterDelay):
 					_mouseEnterTimer.Interval = TimeSpan.FromMilliseconds(Options.MouseEnterDelay);

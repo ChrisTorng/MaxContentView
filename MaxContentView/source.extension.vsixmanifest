@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
     <Metadata>
-        <Identity Id="MinimalisticView.ChrisTorng.ba901288-7632-4116-b9e7-c9d29f495476" Version="4.0.2" Language="en-US" Publisher="ChrisTorng" />
+        <Identity Id="MinimalisticView.ChrisTorng.ba901288-7632-4116-b9e7-c9d29f495476" Version="4.0.3" Language="en-US" Publisher="ChrisTorng" />
         <DisplayName>MaxContentView</DisplayName>
-        <Description xml:space="preserve">A Visual Studio extension that maximizes the content view with optional hiding of the title bar, menu bar, and document tabs.</Description>
+        <Description xml:space="preserve">A Visual Studio extension that maximizes the content view with optional hiding of the title bar, menu bar, and document tabs, including delayed corner-hover auto-hide for vertical document tabs.</Description>
         <MoreInfo>https://marketplace.visualstudio.com/items?itemName=ChrisTorng.MinimalisticView</MoreInfo>
         <License>LICENSE</License>
         <Icon>Resources\Icon.png</Icon>
